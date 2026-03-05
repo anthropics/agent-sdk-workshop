@@ -276,6 +276,11 @@ def build_options() -> ClaudeAgentOptions:
         system_prompt=system_prompt,
         mcp_servers=mcp_servers,
         allowed_tools=allowed_tools,
+        # allowed_tools=[] doesn't mean "no tools" — it means "no *extra*
+        # grants." SDK built-ins (WebSearch, Bash, Read...) are still in the
+        # schema, and bypassPermissions auto-approves them. So at Stage 0 we
+        # need an explicit deny-all to get the intended "pure chat" behavior.
+        disallowed_tools=["*"] if not allowed_tools else [],
         agents=agents,
         hooks=hooks,
         # bypassPermissions lets the agent use its allowed tools without
