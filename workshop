@@ -33,7 +33,9 @@ def _run_python(script_path, extra_args=None):
     if extra_args:
         argv.extend(extra_args)
     try:
-        subprocess.run(argv, check=False)
+        result = subprocess.run(argv, check=False)
+        if result.returncode != 0:
+            sys.exit(result.returncode)
     except KeyboardInterrupt:
         pass  # the agent scripts already handle this gracefully
 
